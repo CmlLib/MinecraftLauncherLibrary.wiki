@@ -3,8 +3,7 @@ How to launch forge
 
 The profile that IsForge property is true has InnerJarId property.  
 This InnerJarId property means the id of base profile.  
-and you have to download this base profile and set 
-Find this InnerJarId in MProfileInfo[], save it in the baseProfile variable.  
+and you have to download this base profile and find this InnerJarId in MProfileInfo[], save it in the 'baseProfile' variable.  
 
 Finally, download baseProfile and forgeProfile, and set BaseProfile property in MLaunchOption to baseProfile.
 
