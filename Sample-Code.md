@@ -1,16 +1,12 @@
-How to launch forge
+Sample Code
 ==============================
 
-The profile that IsForge property is true has InnerJarId property.  
-This InnerJarId property means the id of base profile.  
-and you have to download this base profile and find this InnerJarId in MProfileInfo[], save it in the 'baseProfile' variable.  
-
-Finally, download baseProfile and forgeProfile, and set BaseProfile property in MLaunchOption to baseProfile.
+v0.0.8, No action required to launch forge.
 
 ## Example
 
-[CmlLibSample 프로젝트의 Form1.cs 파일](https://github.com/AlphaBs/MinecraftLauncherLibrary/blob/master/CmlLibSample/Form1.cs)  
-162 ~ 213 라인을 확인하세요.
+[Form1.cs in CmlLibSample project](https://github.com/AlphaBs/MinecraftLauncherLibrary/blob/master/CmlLibSample/Form1.cs)  
+check 162 ~ 213 line. It's same
 
         // ENTRY POINT
         static void Main(string[] args)
@@ -21,42 +17,17 @@ Finally, download baseProfile and forgeProfile, and set BaseProfile property in 
             Console.ReadLine();
         }
 
-        private void Start(string version)
+        private void Start(string startVersion)
         {
             Minecraft.init(Environment.GetEnvironmentVariable("APPDATA") + "\\.minecraft"); // Initialize
 
             MProfileInfo[] versions = MProfileInfo.GetProfiles(); // Get MProfileInfo[]
-            MProfile profile = null;
-            MProfile forgeProfile = null;
+            MProfile profile = MProfile.GetProfile(versions, startVersion)
 
-            foreach (var item in versions) // search startprofile
-            {
-                if (item.Name == version)
-                {
-                    profile = MProfile.Parse(item);
-                    break;
-                }
-            }
-
-            if (profile.IsForge) // if forge
-            {
-                foreach (var item in versions) // search baseprofile
-                {
-                    if (item.Name == profile.InnerJarId)
-                    {
-                        forgeProfile = MProfile.Parse(item);
-                        break;
-                    }
-                }
-
-                DownloadGame(forgeProfile, true); // download baseprofile
-            }
-
-            DownloadGame(profile, !profile.IsForge); // download startprofile. if profile.IsForge is true, don't download resource file.
+            DownloadGame(profile);
 
             MLaunchOption option = new MLaunchOption() // set options
             {
-                BaseProfile = forgeProfile,
                 StartProfile = profile,
                 JavaPath = "java.exe", // javapath
                 MaximumRamMb = 4096, // maxram
