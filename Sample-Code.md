@@ -1,3 +1,6 @@
+Form1.cs in CmlLibSample project
+check 162 ~ 213 line. It's same
+
     // ENTRY POINT
     static void Main(string[] args)
     {
