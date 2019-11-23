@@ -14,10 +14,10 @@ check 162 ~ 213 line. It's same
 
     private void Start(string startVersion)
     {
-        Minecraft.init(Environment.GetEnvironmentVariable("APPDATA") + "\\.minecraft"); // Initialize
+        Minecraft.Initialize(Environment.GetEnvironmentVariable("APPDATA") + "\\.minecraft"); // Initialize
 
         MProfileInfo[] versions = MProfileInfo.GetProfiles(); // Get MProfileInfo[]
-        MProfile profile = MProfile.FindProfile(versions, startVersion)
+        MProfile profile = MProfile.FindProfile(versions, startVersion);
 
         DownloadGame(profile);
 
