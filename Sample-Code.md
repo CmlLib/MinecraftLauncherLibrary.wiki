@@ -1,7 +1,6 @@
 ## Example
 
-[Form1.cs in CmlLibSample project](https://github.com/AlphaBs/MinecraftLauncherLibrary/blob/master/CmlLibSample/Form1.cs)  
-check 162 ~ 213 line. It's same
+or check [CmlLibSample project](https://github.com/AlphaBs/MinecraftLauncherLibrary/tree/master/CmlLibSample)
 
     // ENTRY POINT
     static void Main(string[] args)
